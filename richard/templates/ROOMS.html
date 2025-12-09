@@ -145,11 +145,18 @@
 
         const nights = parseInt(document.getElementById("num_nights").value);
 
-        const activityData = document.getElementById("activity").value;
-        const aparts = activity.split("|");
-        const aname = aparts[0];
-        const acost = aparts[1];
-        // debug 
+        // Get all checked activity checkboxes
+        const checkedActivities = document.querySelectorAll('input[name="activity"]:checked');
+        const activityNames = [];
+        let activityCost = 0;
+        checkedActivities.forEach(function(checkbox) {
+            const parts = checkbox.value.split("|");
+            activityNames.push(parts[0]);
+            activityCost += parseInt(parts[1]);
+        });
+        const aname = activityNames.join(", ") || "None";
+        const acost = activityCost;
+        // debug
         console.log("Activity Data");
         console.log(aname);
         console.log(acost);
