@@ -76,11 +76,19 @@ def trip_summary():
         room_price = float(room_price)
         dates = request.form.get("dates")
         ticket_price = int(request.form.get("ticketPrice")) 
-        thingsToDo = request.form.get("activity")
-        
-        
-        activity, activityCost = thingsToDo.split("|")
-        activityCost = int(activityCost)
+        # Get all selected activities (checkboxes with same name return a list)
+        activities_raw = request.form.getlist("activity")
+
+        # Parse each activity and calculate total cost
+        activities = []
+        activityCost = 0
+        for item in activities_raw:
+            name, cost = item.split("|")
+            activities.append(name)
+            activityCost += int(cost)
+
+        # Join activity names for display
+        activity = ", ".join(activities) if activities else "None"
         
         traveler_name = request.form.get("name")
         num_nights = int(request.form.get("num_nights"))
